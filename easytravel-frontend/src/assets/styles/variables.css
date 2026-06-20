@@ -1,0 +1,28 @@
+:root {
+  /* Color Palette - Bubble Theme */
+  --color-sakura-pink: #F0C4D0;
+  --color-mist-blue: #A8C8E8;
+  --color-lavender-purple: #B8A9C9;
+  --color-peach-orange: #F5C4A1;
+
+  /* Gradients */
+  --gradient-bubble-1: linear-gradient(135deg, #F0C4D0 0%, #A8C8E8 50%, #B8A9C9 100%);
+  --gradient-bubble-2: linear-gradient(225deg, #F5C4A1 0%, #F0C4D0 50%, #B8A9C9 100%);
+  --gradient-bubble-3: linear-gradient(45deg, #A8C8E8 0%, #B8A9C9 50%, #F5C4A1 100%);
+
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.65);
+  --glass-bg-heavy: rgba(255, 255, 255, 0.85);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  --glass-blur: blur(12px);
+
+  /* Typography */
+  --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+
+  /* Spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}

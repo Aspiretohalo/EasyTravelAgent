@@ -1,0 +1,172 @@
+spring:
+  application:
+    name: easytravel
+  threads:
+    virtual:
+      enabled: true
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  session:
+    timeout: 2592000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DATABASE_URL:xxx}
+    username: ${DATABASE_USERNAME:xxx}
+    password: ${DATABASE_PASSWORD:xxx}
+    hikari:
+      max-lifetime: 30000
+  data:
+    redis:
+      host: ${REDIS_HOST:xxx}
+      port: ${REDIS_PORT:xxx}
+      password: ${REDIS_PASSWORD:xxx}
+      timeout: 5s
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 30MB
+
+nonverbal:
+  ivas:
+    base-url: ${IVAS_BASE_URL:http://localhost:8300}
+    analyze-path: /nonverbal/analyze-video
+
+mybatis:
+  mapper-locations: classpath:mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+server:
+  address: 0.0.0.0
+  port: 8101
+  servlet:
+    context-path: /api
+    session:
+      cookie:
+        max-age: 2592000
+
+# 对象存储
+cos:
+  client:
+    accessKey: ${COS_ACCESS_KEY:xxx}
+    secretKey: ${COS_SECRET_KEY:xxx}
+    region: ${COS_REGION:xxx}
+    bucket: ${COS_BUCKET:xxx}
+
+jwt:
+  secret: ${JWT_SECRET:xxx}
+
+# Qdrant 向量数据库
+qdrant:
+  url: ${QDRANT_URL:xxx}
+  api-key: ${QDRANT_API_KEY:xxx}
+  collection-name: ${QDRANT_COLLECTION_NAME:xxx}
+  vector-dimension: 1024
+  timeout-seconds: 30
+  use-grpc: false
+
+# AI 配置
+ai:
+  interview:
+    max-main-questions: 10
+
+  model:
+    provider: ${AI_PROVIDER:xxx}
+    embedding-provider: ${AI_EMBEDDING_PROVIDER:xxx}
+    chat-model: ${AI_CHAT_MODEL:xxx}
+    embedding-model: ${AI_EMBEDDING_MODEL:xxx}
+    temperature: 0.3
+    max-tokens: 2000
+    api-key: ${AI_API_KEY:xxx}
+    embedding-api-key: ${AI_EMBEDDING_API_KEY:xxx}
+    base-url: ${AI_BASE_URL:xxx}
+    embedding-base-url: ${AI_EMBEDDING_BASE_URL:xxx}
+
+  memory:
+    summary-buffer-enabled: true
+    max-buffer-tokens: 2000
+    compress-threshold-ratio: 0.8
+    max-memory-count: 1000
+    inactive-timeout-ms: 1800000
+    summary:
+      max-length: 500
+
+  rag:
+    chunk:
+      size: 400
+      overlap: 80
+    chunking:
+      collections:
+        knowledge_docs:
+          chunk-size: 2000
+          chunk-overlap: 200
+
+# 短信服务
+sms:
+  provider: mock
+  code:
+    length: 6
+    expire-seconds: 300
+    max-verify-times: 5
+  limit:
+    interval-seconds: 60
+    hourly-max: 5
+    daily-max: 10
+    ip-minute-max: 10
+    ip-hourly-max: 50
+  aliyun:
+    access-key-id: ${ALIYUN_SMS_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_SMS_ACCESS_KEY_SECRET:}
+    sign-name: EasyTravel
+    template-code: SMS_123456789
+    region-id: cn-hangzhou
+  tencent:
+    secret-id: ${TENCENT_SMS_SECRET_ID:}
+    secret-key: ${TENCENT_SMS_SECRET_KEY:}
+    sdk-app-id: ""
+    sign-name: EasyTravel
+    template-id: ""
+
+# 语音服务
+voice:
+  asr-provider: custom
+  analysis-provider: custom
+  custom:
+    asr-url: http://localhost:8100/asr
+    analysis-url: http://localhost:8100/analysis
+    connect-timeout: 5000
+    read-timeout: 30000
+  asr:
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    app-key: ${ALIYUN_ASR_APP_KEY:}
+    region: cn-shanghai
+    enabled: true
+  quality:
+    access-key-id: ${ALIYUN_ACCESS_KEY_ID:}
+    access-key-secret: ${ALIYUN_ACCESS_KEY_SECRET:}
+    app-key: ${ALIYUN_VOICE_QUALITY_APP_KEY:}
+    region: cn-shanghai
+    enabled: true
+  audio:
+    max-size: 10485760
+    allowed-formats: mp3,wav,m4a,webm,ogg,flac
+    sample-rate: 16000
+    max-duration: 600
+  realtime:
+    enabled: true
+    stt-provider: sidecar-stt
+    tts-provider: sidecar-tts
+    vad: true
+    sample-rate: 16000
+    tts-eval-readout: false
+  sidecar:
+    stt-url: ws://localhost:8200/stt
+    tts-url: ws://localhost:8200/tts

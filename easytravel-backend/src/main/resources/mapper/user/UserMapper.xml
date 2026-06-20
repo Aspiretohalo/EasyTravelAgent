@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.busymango.easytravel.user.mapper.UserMapper">
+
+    <resultMap id="UserResultMap" type="com.busymango.easytravel.user.model.entity.User">
+        <id property="id" column="id" />
+        <result property="username" column="username" />
+        <result property="password" column="password" />
+        <result property="profile" column="profile" />
+        <result property="email" column="email" />
+        <result property="phone" column="phone" />
+        <result property="wxOpenid" column="wx_openid" />
+        <result property="loginChannel" column="login_channel" />
+        <result property="avatar" column="avatar" />
+        <result property="gender" column="gender" />
+        <result property="birthday" column="birthday" />
+        <result property="role" column="role" />
+        <result property="status" column="status" />
+        <result property="lastLoginTime" column="last_login_time" />
+        <result property="createdAt" column="created_at" />
+        <result property="updatedAt" column="updated_at" />
+        <result property="deletedAt" column="deleted_at" />
+    </resultMap>
+
+    <sql id="BaseColumns">
+        id, username, password, profile, email, phone, wx_openid, login_channel, avatar, gender,
+        birthday, `role`, status, last_login_time, created_at, updated_at, deleted_at
+    </sql>
+
+    <!-- 用户名唯一校验 -->
+    <select id="selectByUsername" resultMap="UserResultMap">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM user
+        WHERE username = #{username} AND deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <!-- 邮箱唯一校验 -->
+    <select id="selectByEmail" resultMap="UserResultMap">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM user
+        WHERE email = #{email} AND deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <!-- 手机号唯一校验 -->
+    <select id="selectByPhone" resultMap="UserResultMap">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM user
+        WHERE phone = #{phone}
+        AND deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <!-- 微信openid唯一校验 -->
+    <select id="selectByWxOpenid" resultType="com.busymango.easytravel.user.model.entity.User">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM user
+        WHERE wx_openid = #{openid}
+        AND deleted_at IS NULL
+        LIMIT 1
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO user (id, username, password, profile, email, phone, avatar,
+                          gender, birthday, last_login_time)
+        VALUES (#{id}, #{username}, #{password}, #{profile}, #{email}, #{phone}, #{avatar},
+                #{gender}, #{birthday}, NOW())
+    </insert>
+
+    <update id="deleteById">
+        UPDATE user
+        SET deleted_at = NOW()
+        WHERE id = #{id}
+    </update>
+
+    <update id="updateById">
+        UPDATE user
+        <set>
+            <if test="username != null">username = #{username},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="profile != null">profile = #{profile},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="birthday != null">birthday = #{birthday},</if>
+            <if test="status != null">status = #{status},</if>
+            last_login_time = NOW()
+        </set>
+        WHERE id = #{id}
+          AND deleted_at IS NULL
+    </update>
+
+    <select id="selectById" resultMap="UserResultMap">
+        SELECT
+        <include refid="BaseColumns"/>
+        FROM user WHERE id = #{id} AND deleted_at IS NULL
+    </select>
+
+</mapper>

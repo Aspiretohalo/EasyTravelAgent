@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls:*)",
+      "Bash(find:*)",
+      "Bash(python -c \"from langchain_core.messages import SystemMessage, HumanMessage; from langchain_core.tools import tool; print\\(''OK''\\)\")",
+      "WebSearch",
+      "mcp__plugin_context7-plugin_context7__resolve-library-id",
+      "mcp__plugin_context7-plugin_context7__query-docs",
+      "Bash(redis-cli ping:*)",
+      "Bash(netstat -ano)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:8100/agent/plan/resume -X POST -H \"Content-Type: application/json\" -d \"{\"\"plan_id\"\":\"\"test\"\",\"\"action\"\":\"\"approve\"\",\"\"feedback\"\":\"\"\"\"}\")",
+      "Bash(python -m py_compile app/agents/planner/base.py)",
+      "Bash(python -m py_compile app/agents/planner/__init__.py)",
+      "Bash(python -m py_compile app/agents/planner/llm_planner.py)",
+      "Bash(python -m py_compile app/agents/planner/geo_planner.py)",
+      "Bash(python -m py_compile app/agents/nodes/planning.py)",
+      "Bash(python -c \"from app.agents.schemas import SpotNames; s = SpotNames\\(spots=[''西湖'', ''灵隐寺'']\\); print\\(''OK:'', s\\)\")",
+      "Bash(python -c \"import sys; print\\(sys.version\\)\")",
+      "Bash(rm \"how --name-only 3c3d1a775d\")",
+      "Bash(rm easytravel-backend/AGENTS.md)"
+    ]
+  }
+}

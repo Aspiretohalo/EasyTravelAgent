@@ -1,0 +1,89 @@
+@import './variables.css';
+@import './glassmorphism.css';
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  min-height: 100vh;
+  color: #2c3e50;
+  background: #ffffff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Subtle decorative blobs — three accent colors as light ornament */
+body::before {
+  content: '';
+  position: fixed;
+  top: -30%;
+  right: -15%;
+  width: 55vw;
+  height: 55vw;
+  background: radial-gradient(circle, rgba(240, 196, 208, 0.18) 0%, rgba(240, 196, 208, 0.04) 50%, transparent 70%);
+  border-radius: 50%;
+  animation: floatBlob1 22s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  bottom: -20%;
+  left: -12%;
+  width: 45vw;
+  height: 45vw;
+  background: radial-gradient(circle, rgba(168, 200, 232, 0.16) 0%, rgba(168, 200, 232, 0.03) 50%, transparent 70%);
+  border-radius: 50%;
+  animation: floatBlob2 26s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Third accent blob — lavender purple, fixed positioned */
+#app::before {
+  content: '';
+  position: fixed;
+  top: 40%;
+  left: 55%;
+  width: 35vw;
+  height: 35vw;
+  background: radial-gradient(circle, rgba(184, 169, 201, 0.14) 0%, rgba(184, 169, 201, 0.03) 50%, transparent 70%);
+  border-radius: 50%;
+  animation: floatBlob3 20s ease-in-out infinite;
+  z-index: -1;
+  pointer-events: none;
+}
+
+@keyframes floatBlob1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(-25px, 20px) scale(1.06); }
+  66% { transform: translate(15px, -10px) scale(0.94); }
+}
+
+@keyframes floatBlob2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(20px, 15px) scale(1.04); }
+  66% { transform: translate(-15px, -12px) scale(0.96); }
+}
+
+@keyframes floatBlob3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-18px, -20px) scale(1.05); }
+}
+
+#app {
+  min-height: 100vh;
+}
